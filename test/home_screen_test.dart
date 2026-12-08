@@ -1,11 +1,25 @@
 import 'package:banky/core/language/app_translations.dart';
+import 'package:banky/core/language/language_cubit.dart';
+import 'package:banky/core/utils/local_storage.dart';
 import 'package:banky/features/home/presentation/screens/home_screen.dart';
 import 'package:banky/features/service_guide/presentation/screens/service_guide_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _TestLanguageCubit extends LanguageCubit {
+  _TestLanguageCubit({required super.localStorage, required super.initialLocale});
+
+  @override
+  Future<void> setArabic() async => emit(const Locale('ar', ''));
+
+  @override
+  Future<void> setEnglish() async => emit(const Locale('en', ''));
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -193,6 +207,63 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(HomeScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Tapping EN/AR in BookingAppBar toggles LanguageCubit and updates UI locale',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      SharedPreferences.setMockInitialValues({});
+      final localStorage = await LocalStorage.init();
+      final translations = await AppTranslations.init(
+        fallbackLocale: 'en',
+        supportedLocales: ['en', 'ar'],
+        basePath: 'assets/i18n',
+      );
+      await translations.setLocale(const Locale('ar', ''));
+
+      await tester.pumpWidget(
+        LocalizedApp(
+          translations,
+          BlocProvider<LanguageCubit>(
+            create: (_) => _TestLanguageCubit(
+              localStorage: localStorage,
+              initialLocale: const Locale('ar', ''),
+            ),
+            child: ScreenUtilInit(
+              designSize: const Size(375, 812),
+              minTextAdapt: true,
+              builder: (_, _) => BlocBuilder<LanguageCubit, Locale>(
+                builder: (context, locale) => MaterialApp(
+                  locale: locale,
+                  localizationsDelegates: const [
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: const [Locale('en', ''), Locale('ar', '')],
+                  home: const HomeScreen(),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('EN'), findsOneWidget);
+      expect(find.text('أهلاً بك في خدمة حجز المواعيد'), findsOneWidget);
+
+      await tester.tap(find.text('EN'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('AR'), findsOneWidget);
+      expect(find.text('Welcome to Appointment Booking'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

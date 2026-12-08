@@ -8,7 +8,8 @@ import 'package:banky/core/language/language_cubit.dart';
 class LanguageToggleButton extends StatelessWidget {
   const LanguageToggleButton({super.key});
 
-  Future<void> _onLanguageToggled(BuildContext context) async {
+  /// Toggles the app language via [LanguageCubit] and updates [LocalizedApp].
+  static Future<void> toggle(BuildContext context) async {
     final cubit = context.read<LanguageCubit>();
     await cubit.toggleLanguage();
 
@@ -18,7 +19,7 @@ class LanguageToggleButton extends StatelessWidget {
     _refetchLocalizedContent();
   }
 
-  void _refetchLocalizedContent() {
+  static void _refetchLocalizedContent() {
     // locator<ServicesCubit>().fetchServices();
     // locator<ContactCubit>().fetchContacts();
     // locator<StatisticsCubit>().getStatistics();
@@ -32,7 +33,7 @@ class LanguageToggleButton extends StatelessWidget {
         final isArabic = locale.languageCode == 'ar';
 
         return InkWell(
-          onTap: () => _onLanguageToggled(context),
+          onTap: () => toggle(context),
           borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),

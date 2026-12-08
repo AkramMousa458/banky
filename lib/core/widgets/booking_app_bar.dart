@@ -4,6 +4,7 @@ import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/assets.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
+import 'package:banky/core/widgets/language_toggle_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -112,7 +113,7 @@ class BookingAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: isDark ? AppColors.darkInputFill : AppColors.surfaceMuted,
                 borderRadius: BorderRadius.circular(10.r),
                 child: InkWell(
-                  onTap: () {},
+                  onTap: () => LanguageToggleButton.toggle(context),
                   borderRadius: BorderRadius.circular(10.r),
                   child: Padding(
                     padding: EdgeInsets.symmetric(
