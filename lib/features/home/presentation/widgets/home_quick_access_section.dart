@@ -5,8 +5,10 @@ import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
 import 'package:banky/core/widgets/custom_status_badge.dart';
+import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 /// Quick access grid featuring the nearest branch card and available services card.
 class HomeQuickAccessSection extends StatelessWidget {
@@ -62,7 +64,16 @@ class _NearestBranchCard extends StatelessWidget {
     return CustomSectionCard(
       borderRadius: 18.r,
       padding: EdgeInsets.all(14.w),
-      onTap: () {},
+      onTap: () {
+        final router = GoRouter.maybeOf(context);
+        if (router != null) {
+          context.push(BranchSelectionScreen.routeName);
+          return;
+        }
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const BranchSelectionScreen()),
+        );
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -146,7 +157,16 @@ class _AvailableServicesCard extends StatelessWidget {
     return CustomSectionCard(
       borderRadius: 18.r,
       padding: EdgeInsets.all(14.w),
-      onTap: () {},
+      onTap: () {
+        final router = GoRouter.maybeOf(context);
+        if (router != null) {
+          context.push(BranchSelectionScreen.routeName);
+          return;
+        }
+        Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const BranchSelectionScreen()),
+        );
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

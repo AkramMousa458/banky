@@ -10,10 +10,12 @@ class CustomButton extends StatelessWidget {
   final bool isLoading;
   final bool isEnabled;
   final Color? backgroundColor;
+  final Color? borderColor;
   final Color? textColor;
   final double? width;
   final double? height;
   final double? borderRadius;
+  final EdgeInsetsGeometry? padding;
   final TextStyle? textStyle;
   final Widget? icon;
   final Widget? trailingIcon;
@@ -25,10 +27,12 @@ class CustomButton extends StatelessWidget {
     this.isLoading = false,
     this.isEnabled = true,
     this.backgroundColor,
+    this.borderColor,
     this.textColor,
     this.width,
     this.height,
     this.borderRadius,
+    this.padding,
     this.textStyle,
     this.icon,
     this.trailingIcon,
@@ -42,10 +46,11 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: (isEnabled && !isLoading) ? onPressed : null,
         style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.zero,
+          padding: padding ?? EdgeInsets.symmetric(horizontal: 14.w),
           backgroundColor: backgroundColor ?? AppColors.primary,
           disabledBackgroundColor: (backgroundColor ?? AppColors.primary)
               .withValues(alpha: 0.5),
+          side: borderColor != null ? BorderSide(color: borderColor!) : null,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius ?? 30.r),
           ),
@@ -62,16 +67,21 @@ class CustomButton extends StatelessWidget {
               )
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[icon!, SizedBox(width: 8.w)],
-                  Text(
-                    translate(text),
-                    style:
-                        textStyle ??
-                        AppStyles.textstyle16.copyWith(
-                          color: textColor ?? AppColors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
+                  Flexible(
+                    child: Text(
+                      translate(text),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          textStyle ??
+                          AppStyles.textstyle16.copyWith(
+                            color: textColor ?? AppColors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
                   ),
                   if (trailingIcon != null) ...[
                     SizedBox(width: 8.w),

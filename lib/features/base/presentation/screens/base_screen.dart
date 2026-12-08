@@ -1,6 +1,7 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/features/base/presentation/widgets/custom_bottom_nav_bar.dart';
 import 'package:banky/features/home/presentation/screens/home_screen.dart';
+import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 
 
@@ -27,7 +28,7 @@ class _BaseScreenState extends State<BaseScreen> {
     const _PlaceholderTabScreen(translationKey: 'services_nav_title'),
     const _PlaceholderTabScreen(translationKey: 'calculator'),
     const _PlaceholderTabScreen(translationKey: 'favorites'),
-    const _PlaceholderTabScreen(translationKey: 'booking'),
+    const BranchSelectionScreen(showBackButton: false),
     const _PlaceholderTabScreen(translationKey: 'contact'),
   ];
 

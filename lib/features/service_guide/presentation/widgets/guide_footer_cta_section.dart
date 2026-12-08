@@ -4,8 +4,10 @@ import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_button.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
+import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 /// Important reminder banner, primary start-booking CTA button, and 24/7 availability note.
 class GuideFooterCtaSection extends StatelessWidget {
@@ -65,7 +67,16 @@ class GuideFooterCtaSection extends StatelessWidget {
             size: 18.sp,
             color: AppColors.white,
           ),
-          onPressed: () {},
+          onPressed: () {
+            final router = GoRouter.maybeOf(context);
+            if (router != null) {
+              context.push(BranchSelectionScreen.routeName);
+              return;
+            }
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BranchSelectionScreen()),
+            );
+          },
         ),
         SizedBox(height: 10.h),
         Text(

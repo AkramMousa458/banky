@@ -6,8 +6,11 @@ import 'package:banky/core/widgets/custom_button.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
 import 'package:banky/core/widgets/custom_status_badge.dart';
+import 'package:banky/features/reservation/data/models/reservation_draft.dart';
+import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 /// Displays featured branch services with instant booking actions and VIP highlight.
 class HomeFeaturedServicesSection extends StatelessWidget {
@@ -56,18 +59,21 @@ class HomeFeaturedServicesSection extends StatelessWidget {
             icon: Icons.account_balance_wallet_outlined,
             titleKey: 'home_service_open_account',
             subtitleKey: 'home_service_open_account_sub',
+            serviceId: 'customer_service',
           ),
           SizedBox(height: 14.h),
           const _FeaturedServiceTile(
             icon: Icons.payments_outlined,
             titleKey: 'home_service_cash_ops',
             subtitleKey: 'home_service_cash_ops_sub',
+            serviceId: 'teller',
           ),
           SizedBox(height: 14.h),
           const _FeaturedServiceTile(
             icon: Icons.star_border_rounded,
             titleKey: 'home_service_vip',
             subtitleKey: 'home_service_vip_sub',
+            serviceId: 'vip',
             isVip: true,
           ),
         ],
@@ -80,14 +86,30 @@ class _FeaturedServiceTile extends StatelessWidget {
   final IconData icon;
   final String titleKey;
   final String subtitleKey;
+  final String serviceId;
   final bool isVip;
 
   const _FeaturedServiceTile({
     required this.icon,
     required this.titleKey,
     required this.subtitleKey,
+    required this.serviceId,
     this.isVip = false,
   });
+
+  void _openBooking(BuildContext context) {
+    final draft = ReservationDraft.initial(preselectedServiceId: serviceId);
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.push(BranchSelectionScreen.routeName, extra: draft);
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BranchSelectionScreen(initialDraft: draft),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +196,7 @@ class _FeaturedServiceTile extends StatelessWidget {
             fontWeight: FontWeight.w700,
             color: isVip ? AppColors.white : primaryText,
           ),
-          onPressed: () {},
+          onPressed: () => _openBooking(context),
         ),
       ],
     );

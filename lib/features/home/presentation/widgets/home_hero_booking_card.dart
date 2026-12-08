@@ -5,8 +5,10 @@ import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
 import 'package:banky/core/widgets/custom_status_badge.dart';
+import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 /// Hero welcome card with digital service badge, welcome headline, and primary booking CTA.
 class HomeHeroBookingCard extends StatelessWidget {
@@ -123,7 +125,18 @@ class _HeroBookNowButton extends StatelessWidget {
             Material(
               color: AppColors.transparent,
               child: InkWell(
-                onTap: () {},
+                onTap: () {
+                  final router = GoRouter.maybeOf(context);
+                  if (router != null) {
+                    context.push(BranchSelectionScreen.routeName);
+                    return;
+                  }
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const BranchSelectionScreen(),
+                    ),
+                  );
+                },
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: 14.w,
