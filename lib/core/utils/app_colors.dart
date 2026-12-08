@@ -68,6 +68,24 @@ static const Color primary = Color(0xFFf38605);
 
   static const Color shimmerDarkCardColor = AppColors.darkCard;
   static Color shimmerLightCardColor = Colors.white;
+
+  // --------------------------------------------------------------------------
+  // 4. HOME / BANKING BOOKING PALETTE
+  // --------------------------------------------------------------------------
+  static const Color navy = Color(0xFF0A213F);
+  static const Color navySoft = Color(0xFF133158);
+  static const Color skyBlue = Color(0xFF008FD5);
+  static const Color skyBlueBright = Color(0xFF28B5F4);
+  static const Color skyBlueSoft = Color(0xFFE6F4FA);
+  static const Color heroGradientTop = Color(0xFFEAF6FC);
+  static const Color surfaceMuted = Color(0xFFF4F6F9);
+  static const Color buttonMuted = Color(0xFFEDF1F5);
+  static const Color statusOpenGreen = Color(0xFF10B981);
+  static const Color vipBackground = Color(0xFFFFFAEB);
+  static const Color vipBorder = Color(0xFFFDE68A);
+  static const Color vipIconBackground = Color(0xFFFCE28B);
+  static const Color vipBadgeBackground = Color(0xFFFEF3C7);
+  static const Color vipText = Color(0xFF92400E);
 }
 
 // class AppColors {
