@@ -16,6 +16,7 @@ class CustomButton extends StatelessWidget {
   final double? borderRadius;
   final TextStyle? textStyle;
   final Widget? icon;
+  final Widget? trailingIcon;
 
   const CustomButton({
     super.key,
@@ -30,6 +31,7 @@ class CustomButton extends StatelessWidget {
     this.borderRadius,
     this.textStyle,
     this.icon,
+    this.trailingIcon,
   });
 
   @override
@@ -71,6 +73,10 @@ class CustomButton extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                   ),
+                  if (trailingIcon != null) ...[
+                    SizedBox(width: 8.w),
+                    trailingIcon!,
+                  ],
                 ],
               ),
       ),

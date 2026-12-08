@@ -4,12 +4,25 @@ import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
+import 'package:banky/features/service_guide/presentation/screens/service_guide_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 /// Three-step onboarding explainer card showing how the booking flow works.
 class HomeHowItWorksSection extends StatelessWidget {
   const HomeHowItWorksSection({super.key});
+
+  void _openServiceGuide(BuildContext context) {
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      context.push(ServiceGuideScreen.routeName);
+      return;
+    }
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const ServiceGuideScreen()));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +56,7 @@ class HomeHowItWorksSection extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () {},
+                onTap: () => _openServiceGuide(context),
                 borderRadius: BorderRadius.circular(8.r),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),

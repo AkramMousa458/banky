@@ -1,14 +1,20 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/features/home/presentation/screens/home_screen.dart';
+import 'package:banky/features/service_guide/presentation/screens/service_guide_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<void> pumpHomeScreen(WidgetTester tester, Locale locale) async {
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    required Locale locale,
+    required Widget home,
+  }) async {
     final translations = await AppTranslations.init(
       fallbackLocale: 'en',
       supportedLocales: ['en', 'ar'],
@@ -30,7 +36,7 @@ void main() {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: const [Locale('en', ''), Locale('ar', '')],
-            home: const HomeScreen(),
+            home: home,
           ),
         ),
       ),
@@ -45,7 +51,11 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await pumpHomeScreen(tester, const Locale('ar', ''));
+    await pumpScreen(
+      tester,
+      locale: const Locale('ar', ''),
+      home: const HomeScreen(),
+    );
 
     expect(find.text('أهلاً بك في خدمة حجز المواعيد'), findsOneWidget);
     expect(find.text('احجز موعدك الآن'), findsOneWidget);
@@ -64,7 +74,11 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await pumpHomeScreen(tester, const Locale('en', ''));
+    await pumpScreen(
+      tester,
+      locale: const Locale('en', ''),
+      home: const HomeScreen(),
+    );
 
     expect(find.text('Welcome to Appointment Booking'), findsOneWidget);
     expect(find.text('Book Your Appointment Now'), findsOneWidget);
@@ -75,4 +89,111 @@ void main() {
     expect(find.text('24/7 Call Center: 19623'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'ServiceGuideScreen renders all sections in Arabic without overflow',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await pumpScreen(
+        tester,
+        locale: const Locale('ar', ''),
+        home: const ServiceGuideScreen(),
+      );
+
+      expect(find.text('كيف تعمل خدمة حجز المواعيد؟'), findsOneWidget);
+      expect(find.text('خطوات حجز الموعد'), findsOneWidget);
+      expect(find.text('مميزات الحجز الإلكتروني'), findsOneWidget);
+      expect(find.text('ابدأ الحجز الآن'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'ServiceGuideScreen renders all sections in English without overflow',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      await pumpScreen(
+        tester,
+        locale: const Locale('en', ''),
+        home: const ServiceGuideScreen(),
+      );
+
+      expect(find.text('How does appointment booking work?'), findsOneWidget);
+      expect(find.text('Appointment Booking Steps'), findsOneWidget);
+      expect(find.text('E-Booking Benefits'), findsOneWidget);
+      expect(find.text('Start Booking Now'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Tapping User Guide navigates to ServiceGuideScreen via GoRouter and pops back',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      final translations = await AppTranslations.init(
+        fallbackLocale: 'en',
+        supportedLocales: ['en', 'ar'],
+        basePath: 'assets/i18n',
+      );
+      await translations.setLocale(const Locale('ar', ''));
+
+      final router = GoRouter(
+        initialLocation: HomeScreen.routeName,
+        routes: [
+          GoRoute(
+            path: HomeScreen.routeName,
+            builder: (_, _) => const HomeScreen(),
+          ),
+          GoRoute(
+            path: ServiceGuideScreen.routeName,
+            builder: (_, _) => const ServiceGuideScreen(),
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        LocalizedApp(
+          translations,
+          ScreenUtilInit(
+            designSize: const Size(375, 812),
+            minTextAdapt: true,
+            builder: (_, _) => MaterialApp.router(
+              routerConfig: router,
+              locale: const Locale('ar', ''),
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: const [Locale('en', ''), Locale('ar', '')],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final guideLink = find.text('دليل الاستخدام');
+      await tester.ensureVisible(guideLink);
+      await tester.tap(guideLink);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ServiceGuideScreen), findsOneWidget);
+      expect(find.text('خطوات حجز الموعد'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

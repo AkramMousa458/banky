@@ -14,7 +14,9 @@ class CustomStatusBadge extends StatelessWidget {
   final Color? textColor;
   final Color? dotColor;
   final IconData? leadingIcon;
+  final Color? iconColor;
   final EdgeInsetsGeometry? padding;
+
   final double? borderRadius;
   final TextStyle? textStyle;
 
@@ -27,6 +29,7 @@ class CustomStatusBadge extends StatelessWidget {
     this.textColor,
     this.dotColor,
     this.leadingIcon,
+    this.iconColor,
     this.padding,
     this.borderRadius,
     this.textStyle,
@@ -64,8 +67,12 @@ class CustomStatusBadge extends StatelessWidget {
             ),
             SizedBox(width: 6.w),
           ] else if (leadingIcon != null) ...[
-            Icon(leadingIcon, size: 13.sp, color: effectiveTextColor),
-            SizedBox(width: 4.w),
+            Icon(
+              leadingIcon,
+              size: 14.sp,
+              color: iconColor ?? effectiveTextColor,
+            ),
+            SizedBox(width: 6.w),
           ],
           Flexible(
             child: Text(
