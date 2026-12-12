@@ -19,11 +19,13 @@ class BranchSelectionCubit extends Cubit<BranchSelectionState> {
     String? preferredRegionId,
     String? preferredBranchId,
   }) async {
-    emit(const BranchSelectionLoading());
+    if (!isClosed) emit(const BranchSelectionLoading());
     try {
       final regions = await reservationRepository.fetchRegions();
       if (regions.isEmpty) {
-        emit(const BranchSelectionFailure(message: 'No regions available'));
+        if (!isClosed) {
+          emit(const BranchSelectionFailure(message: 'No regions available'));
+        }
         return;
       }
       final selectedRegionId =
@@ -38,31 +40,35 @@ class BranchSelectionCubit extends Cubit<BranchSelectionState> {
         branches: branches,
         preferredBranchId: preferredBranchId,
       );
-      emit(
-        BranchSelectionSuccess(
-          regions: regions,
-          branches: branches,
-          selectedRegionId: selectedRegionId,
-          selectedBranch: selectedBranch,
-          searchQuery: '',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          BranchSelectionSuccess(
+            regions: regions,
+            branches: branches,
+            selectedRegionId: selectedRegionId,
+            selectedBranch: selectedBranch,
+            searchQuery: '',
+          ),
+        );
+      }
     } on ServerFailure catch (failure) {
-      emit(BranchSelectionFailure(message: failure.message));
+      if (!isClosed) emit(BranchSelectionFailure(message: failure.message));
     }
   }
 
   Future<void> selectRegion(String regionId) async {
     final current = state;
     if (current is! BranchSelectionSuccess) return;
-    emit(
-      current.copyWith(
-        selectedRegionId: regionId,
-        searchQuery: '',
-        isRefreshingBranches: true,
-        clearFailureMessage: true,
-      ),
-    );
+    if (!isClosed) {
+      emit(
+        current.copyWith(
+          selectedRegionId: regionId,
+          searchQuery: '',
+          isRefreshingBranches: true,
+          clearFailureMessage: true,
+        ),
+      );
+    }
     await _loadBranches(
       regionId: regionId,
       search: null,
@@ -73,9 +79,12 @@ class BranchSelectionCubit extends Cubit<BranchSelectionState> {
   void updateSearchQuery(String query) {
     final current = state;
     if (current is! BranchSelectionSuccess) return;
-    emit(current.copyWith(searchQuery: query, clearFailureMessage: true));
+    if (!isClosed) {
+      emit(current.copyWith(searchQuery: query, clearFailureMessage: true));
+    }
     _searchDebounce?.cancel();
     _searchDebounce = Timer(const Duration(milliseconds: 350), () {
+      if (isClosed) return;
       final latest = state;
       if (latest is! BranchSelectionSuccess) return;
       _loadBranches(
@@ -93,7 +102,9 @@ class BranchSelectionCubit extends Cubit<BranchSelectionState> {
   void selectBranch(BranchModel branch) {
     final current = state;
     if (current is! BranchSelectionSuccess) return;
-    emit(current.copyWith(selectedBranch: branch, clearFailureMessage: true));
+    if (!isClosed) {
+      emit(current.copyWith(selectedBranch: branch, clearFailureMessage: true));
+    }
   }
 
   Future<void> _loadBranches({
@@ -114,27 +125,33 @@ class BranchSelectionCubit extends Cubit<BranchSelectionState> {
       );
       final latest = state;
       if (latest is! BranchSelectionSuccess) return;
-      emit(
-        latest.copyWith(
-          branches: branches,
-          selectedBranch: selectedBranch,
-          isRefreshingBranches: false,
-          clearSelectedBranch: selectedBranch == null,
-          clearFailureMessage: true,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          latest.copyWith(
+            branches: branches,
+            selectedBranch: selectedBranch,
+            isRefreshingBranches: false,
+            clearSelectedBranch: selectedBranch == null,
+            clearFailureMessage: true,
+          ),
+        );
+      }
     } on ServerFailure catch (failure) {
       final latest = state;
       if (latest is! BranchSelectionSuccess) {
-        emit(BranchSelectionFailure(message: failure.message));
+        if (!isClosed) {
+          emit(BranchSelectionFailure(message: failure.message));
+        }
         return;
       }
-      emit(
-        latest.copyWith(
-          isRefreshingBranches: false,
-          failureMessage: failure.message,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          latest.copyWith(
+            isRefreshingBranches: false,
+            failureMessage: failure.message,
+          ),
+        );
+      }
     }
   }
 

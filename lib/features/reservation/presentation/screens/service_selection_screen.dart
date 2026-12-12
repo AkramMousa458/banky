@@ -108,9 +108,8 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                         borderRadius: 12.r,
                         backgroundColor: AppColors.navy,
                         textColor: AppColors.white,
-                        onPressed: () => context
-                            .read<ServiceSelectionCubit>()
-                            .loadServices(
+                        onPressed: () =>
+                            context.read<ServiceSelectionCubit>().loadServices(
                               preferredServiceId: _draft.service.id,
                             ),
                       ),
@@ -222,7 +221,7 @@ class _ServiceSelectionScreenState extends State<ServiceSelectionScreen> {
                           Expanded(
                             flex: 7,
                             child: CustomButton(
-                              text: 'res_continue_to_appointment',
+                              text: 'res_continue',
                               height: 50.h,
                               borderRadius: 14.r,
                               backgroundColor: AppColors.navy,

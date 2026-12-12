@@ -13,32 +13,36 @@ class ServiceSelectionCubit extends Cubit<ServiceSelectionState> {
     : super(const ServiceSelectionInitial());
 
   Future<void> loadServices({String? preferredServiceId}) async {
-    emit(const ServiceSelectionLoading());
+    if (!isClosed) emit(const ServiceSelectionLoading());
     try {
       final services = await reservationRepository.fetchServices();
       if (services.isEmpty) {
-        emit(const ServiceSelectionFailure(message: 'No services available'));
+        if (!isClosed) {
+          emit(const ServiceSelectionFailure(message: 'No services available'));
+        }
         return;
       }
       final selectedService = _resolveSelectedService(
         services: services,
         preferredServiceId: preferredServiceId,
       );
-      emit(
-        ServiceSelectionSuccess(
-          services: services,
-          selectedService: selectedService,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          ServiceSelectionSuccess(
+            services: services,
+            selectedService: selectedService,
+          ),
+        );
+      }
     } on ServerFailure catch (failure) {
-      emit(ServiceSelectionFailure(message: failure.message));
+      if (!isClosed) emit(ServiceSelectionFailure(message: failure.message));
     }
   }
 
   void selectService(BookingServiceModel service) {
     final current = state;
     if (current is! ServiceSelectionSuccess) return;
-    emit(current.copyWith(selectedService: service));
+    if (!isClosed) emit(current.copyWith(selectedService: service));
   }
 
   BookingServiceModel _resolveSelectedService({

@@ -18,7 +18,7 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
     String? preferredDateId,
     String? preferredSlotId,
   }) async {
-    emit(const AppointmentSelectionLoading());
+    if (!isClosed) emit(const AppointmentSelectionLoading());
     try {
       final dates = await reservationRepository.fetchDates(
         branchId: branchId,
@@ -28,27 +28,31 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
           .where((date) => date.isAvailable)
           .toList(growable: false);
       if (availableDates.isEmpty) {
-        emit(
-          const AppointmentSelectionFailure(
-            message: 'No available dates for this branch and service',
-          ),
-        );
+        if (!isClosed) {
+          emit(
+            const AppointmentSelectionFailure(
+              message: 'No available dates for this branch and service',
+            ),
+          );
+        }
         return;
       }
       final selectedDate = _resolveSelectedDate(
         dates: availableDates,
         preferredDateId: preferredDateId,
       );
-      emit(
-        AppointmentSelectionSuccess(
-          dates: availableDates,
-          selectedDate: selectedDate,
-          morningSlots: const <TimeSlotModel>[],
-          afternoonSlots: const <TimeSlotModel>[],
-          selectedSlot: null,
-          isLoadingSlots: true,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          AppointmentSelectionSuccess(
+            dates: availableDates,
+            selectedDate: selectedDate,
+            morningSlots: const <TimeSlotModel>[],
+            afternoonSlots: const <TimeSlotModel>[],
+            selectedSlot: null,
+            isLoadingSlots: true,
+          ),
+        );
+      }
       await loadSlots(
         branchId: branchId,
         serviceId: serviceId,
@@ -56,7 +60,9 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
         preferredSlotId: preferredSlotId,
       );
     } on ServerFailure catch (failure) {
-      emit(AppointmentSelectionFailure(message: failure.message));
+      if (!isClosed) {
+        emit(AppointmentSelectionFailure(message: failure.message));
+      }
     }
   }
 
@@ -67,16 +73,18 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
   }) async {
     final current = state;
     if (current is! AppointmentSelectionSuccess) return;
-    emit(
-      current.copyWith(
-        selectedDate: date,
-        clearSelectedSlot: true,
-        morningSlots: const <TimeSlotModel>[],
-        afternoonSlots: const <TimeSlotModel>[],
-        isLoadingSlots: true,
-        clearFailureMessage: true,
-      ),
-    );
+    if (!isClosed) {
+      emit(
+        current.copyWith(
+          selectedDate: date,
+          clearSelectedSlot: true,
+          morningSlots: const <TimeSlotModel>[],
+          afternoonSlots: const <TimeSlotModel>[],
+          isLoadingSlots: true,
+          clearFailureMessage: true,
+        ),
+      );
+    }
     await loadSlots(
       branchId: branchId,
       serviceId: serviceId,
@@ -105,28 +113,34 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
       );
       final latest = state;
       if (latest is! AppointmentSelectionSuccess) return;
-      emit(
-        latest.copyWith(
-          morningSlots: slots.morning,
-          afternoonSlots: slots.afternoon,
-          selectedSlot: selectedSlot,
-          isLoadingSlots: false,
-          clearSelectedSlot: selectedSlot == null,
-          clearFailureMessage: true,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          latest.copyWith(
+            morningSlots: slots.morning,
+            afternoonSlots: slots.afternoon,
+            selectedSlot: selectedSlot,
+            isLoadingSlots: false,
+            clearSelectedSlot: selectedSlot == null,
+            clearFailureMessage: true,
+          ),
+        );
+      }
     } on ServerFailure catch (failure) {
       final latest = state;
       if (latest is! AppointmentSelectionSuccess) {
-        emit(AppointmentSelectionFailure(message: failure.message));
+        if (!isClosed) {
+          emit(AppointmentSelectionFailure(message: failure.message));
+        }
         return;
       }
-      emit(
-        latest.copyWith(
-          isLoadingSlots: false,
-          failureMessage: failure.message,
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          latest.copyWith(
+            isLoadingSlots: false,
+            failureMessage: failure.message,
+          ),
+        );
+      }
     }
   }
 
@@ -134,7 +148,9 @@ class AppointmentSelectionCubit extends Cubit<AppointmentSelectionState> {
     final current = state;
     if (current is! AppointmentSelectionSuccess) return;
     if (!slot.isAvailable) return;
-    emit(current.copyWith(selectedSlot: slot, clearFailureMessage: true));
+    if (!isClosed) {
+      emit(current.copyWith(selectedSlot: slot, clearFailureMessage: true));
+    }
   }
 
   AppointmentDateModel _resolveSelectedDate({

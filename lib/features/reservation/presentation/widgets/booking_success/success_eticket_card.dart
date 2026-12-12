@@ -1,7 +1,9 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
+import 'package:banky/core/utils/app_string.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/custom_snack_bar.dart';
+import 'package:banky/core/utils/endpoint.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_qr_code_view.dart';
@@ -23,6 +25,12 @@ class SuccessETicketCard extends StatelessWidget {
     await Clipboard.setData(ClipboardData(text: draft.referenceNumber));
     if (!context.mounted) return;
     CustomSnackBar.showSuccess(context, 'res_copied_to_clipboard');
+  }
+
+  String? get _bookingQrImageUrl {
+    final reference = draft.referenceNumber.trim();
+    if (reference.isEmpty) return null;
+    return '${AppString.baseUrl}${Endpoint.bookingQr(reference)}';
   }
 
   @override
@@ -201,7 +209,8 @@ class SuccessETicketCard extends StatelessWidget {
               child: Column(
                 children: [
                   CustomQrCodeView(
-                    data: '${draft.referenceNumber}|${draft.digitalCode}',
+                    data: draft.referenceNumber,
+                    imageUrl: _bookingQrImageUrl,
                     size: 136.w,
                   ),
                   SizedBox(height: 10.h),

@@ -14,18 +14,20 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
     : super(const AppointmentsInitial());
 
   Future<void> loadAppointments({String? phoneOverride}) async {
-    emit(const AppointmentsLoading());
+    if (!isClosed) emit(const AppointmentsLoading());
     final phone =
         phoneOverride?.trim().isNotEmpty == true
             ? phoneOverride!.trim()
             : reservationRepository.getStoredCustomerPhone();
     if (phone == null || phone.trim().isEmpty) {
-      emit(
-        const AppointmentsSuccess(
-          appointments: <AppointmentHistoryModel>[],
-          phone: '',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          const AppointmentsSuccess(
+            appointments: <AppointmentHistoryModel>[],
+            phone: '',
+          ),
+        );
+      }
       return;
     }
     try {
@@ -33,9 +35,11 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
       final appointments = bookings
           .map(_mapBookingToHistory)
           .toList(growable: false);
-      emit(AppointmentsSuccess(appointments: appointments, phone: phone));
+      if (!isClosed) {
+        emit(AppointmentsSuccess(appointments: appointments, phone: phone));
+      }
     } on ServerFailure catch (failure) {
-      emit(AppointmentsFailure(message: failure.message));
+      if (!isClosed) emit(AppointmentsFailure(message: failure.message));
     }
   }
 

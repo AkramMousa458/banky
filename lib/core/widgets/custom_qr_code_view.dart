@@ -1,10 +1,13 @@
 import 'package:banky/core/utils/app_colors.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Deterministic QR-style matrix widget painted locally for e-ticket UI previews.
+/// QR display for e-tickets. Prefers a network PNG from the bookings API when
+/// [imageUrl] is provided; otherwise paints a local preview matrix from [data].
 class CustomQrCodeView extends StatelessWidget {
   final String data;
+  final String? imageUrl;
   final double? size;
   final Color moduleColor;
   final Color backgroundColor;
@@ -12,6 +15,7 @@ class CustomQrCodeView extends StatelessWidget {
   const CustomQrCodeView({
     super.key,
     required this.data,
+    this.imageUrl,
     this.size,
     this.moduleColor = AppColors.navy,
     this.backgroundColor = AppColors.white,
@@ -20,6 +24,7 @@ class CustomQrCodeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveSize = size ?? 132.w;
+    final networkUrl = imageUrl?.trim();
 
     return Container(
       width: effectiveSize,
@@ -37,9 +42,33 @@ class CustomQrCodeView extends StatelessWidget {
           ),
         ],
       ),
-      child: CustomPaint(
-        painter: _QrMatrixPainter(data: data, moduleColor: moduleColor),
-      ),
+      child: networkUrl != null && networkUrl.isNotEmpty
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(8.r),
+              child: CachedNetworkImage(
+                imageUrl: networkUrl,
+                fit: BoxFit.contain,
+                placeholder: (context, url) => Center(
+                  child: SizedBox(
+                    width: 28.w,
+                    height: 28.w,
+                    child: const CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ),
+                errorWidget: (context, url, error) => CustomPaint(
+                  painter: _QrMatrixPainter(
+                    data: data,
+                    moduleColor: moduleColor,
+                  ),
+                ),
+              ),
+            )
+          : CustomPaint(
+              painter: _QrMatrixPainter(
+                data: data,
+                moduleColor: moduleColor,
+              ),
+            ),
     );
   }
 }
@@ -72,7 +101,9 @@ class _QrMatrixPainter extends CustomPainter {
           continue;
         } else {
           final hash = ((row * 37 + col * 17 + seed) ^ (row * col * 13)) & 0xff;
-          if (hash % 2 == 0 || (row == 6 && col % 2 == 0) || (col == 6 && row % 2 == 0)) {
+          if (hash % 2 == 0 ||
+              (row == 6 && col % 2 == 0) ||
+              (col == 6 && row % 2 == 0)) {
             _drawCell(canvas, row, col, cellSize, paint);
           }
         }

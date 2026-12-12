@@ -17,7 +17,7 @@ class BookingReviewCubit extends Cubit<BookingReviewState> {
     required ReservationDraft draft,
     required bool sendSms,
   }) async {
-    emit(const BookingReviewSubmitting());
+    if (!isClosed) emit(const BookingReviewSubmitting());
     try {
       final booking = await reservationRepository.createBooking(
         NewBookingRequest(
@@ -31,9 +31,9 @@ class BookingReviewCubit extends Cubit<BookingReviewState> {
           sendSms: sendSms,
         ),
       );
-      emit(BookingReviewSuccess(booking: booking));
+      if (!isClosed) emit(BookingReviewSuccess(booking: booking));
     } on ServerFailure catch (failure) {
-      emit(BookingReviewFailure(message: failure.message));
+      if (!isClosed) emit(BookingReviewFailure(message: failure.message));
     }
   }
 }

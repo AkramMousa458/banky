@@ -59,7 +59,7 @@ class HomeFeaturedServicesSection extends StatelessWidget {
             icon: Icons.account_balance_wallet_outlined,
             titleKey: 'home_service_open_account',
             subtitleKey: 'home_service_open_account_sub',
-            serviceId: 'customer_service',
+            serviceId: 'customer-service',
           ),
           SizedBox(height: 14.h),
           const _FeaturedServiceTile(
@@ -73,7 +73,7 @@ class HomeFeaturedServicesSection extends StatelessWidget {
             icon: Icons.star_border_rounded,
             titleKey: 'home_service_vip',
             subtitleKey: 'home_service_vip_sub',
-            serviceId: 'vip',
+            serviceId: 'platinum',
             isVip: true,
           ),
         ],
@@ -123,62 +123,83 @@ class _FeaturedServiceTile extends StatelessWidget {
 
     final content = Row(
       children: [
-        CustomIconContainer(
-          size: 44.w,
-          isCircle: isVip,
-          borderRadius: 12.r,
-          backgroundColor: isVip
-              ? AppColors.vipIconBackground
-              : (isDark ? AppColors.darkInputFill : AppColors.surfaceMuted),
-          icon: icon,
-          iconColor: isVip ? AppColors.navy : primaryText,
-          iconSize: 21.sp,
-        ),
-        SizedBox(width: 12.w),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 6.w,
-                runSpacing: 4.h,
-                children: [
-                  Text(
-                    translate(titleKey),
-                    style: AppStyles.textstyle14Bold.copyWith(
-                      fontSize: 13.sp,
-                      color: isVip && !isDark ? AppColors.navy : primaryText,
+          child: Material(
+            color: AppColors.transparent,
+            child: InkWell(
+              onTap: () => _openBooking(context),
+              borderRadius: BorderRadius.circular(12.r),
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: 2.h),
+                child: Row(
+                  children: [
+                    CustomIconContainer(
+                      size: 44.w,
+                      isCircle: isVip,
+                      borderRadius: 12.r,
+                      backgroundColor: isVip
+                          ? AppColors.vipIconBackground
+                          : (isDark
+                                ? AppColors.darkInputFill
+                                : AppColors.surfaceMuted),
+                      icon: icon,
+                      iconColor: isVip ? AppColors.navy : primaryText,
+                      iconSize: 21.sp,
                     ),
-                  ),
-                  if (isVip)
-                    CustomStatusBadge(
-                      text: 'home_vip_badge',
-                      backgroundColor: AppColors.vipBadgeBackground,
-                      textColor: AppColors.vipText,
-                      borderRadius: 6.r,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 6.w,
-                        vertical: 2.h,
-                      ),
-                      textStyle: AppStyles.textstyle10.copyWith(
-                        fontSize: 9.5.sp,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.vipText,
+                    SizedBox(width: 12.w),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 6.w,
+                            runSpacing: 4.h,
+                            children: [
+                              Text(
+                                translate(titleKey),
+                                style: AppStyles.textstyle14Bold.copyWith(
+                                  fontSize: 13.sp,
+                                  color: isVip && !isDark
+                                      ? AppColors.navy
+                                      : primaryText,
+                                ),
+                              ),
+                              if (isVip)
+                                CustomStatusBadge(
+                                  text: 'home_vip_badge',
+                                  backgroundColor:
+                                      AppColors.vipBadgeBackground,
+                                  textColor: AppColors.vipText,
+                                  borderRadius: 6.r,
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 6.w,
+                                    vertical: 2.h,
+                                  ),
+                                  textStyle: AppStyles.textstyle10.copyWith(
+                                    fontSize: 9.5.sp,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.vipText,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          SizedBox(height: 3.h),
+                          Text(
+                            translate(subtitleKey),
+                            style: AppStyles.textstyle12.copyWith(
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w400,
+                              color: secondaryText,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                ],
-              ),
-              SizedBox(height: 3.h),
-              Text(
-                translate(subtitleKey),
-                style: AppStyles.textstyle12.copyWith(
-                  fontSize: 11.sp,
-                  fontWeight: FontWeight.w400,
-                  color: secondaryText,
+                  ],
                 ),
               ),
-            ],
+            ),
           ),
         ),
         SizedBox(width: 8.w),

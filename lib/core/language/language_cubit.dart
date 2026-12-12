@@ -13,14 +13,14 @@ class LanguageCubit extends Cubit<Locale> {
 
   /// Sets the language to Arabic
   Future<void> setArabic() async {
-    emit(const Locale('ar', ''));
+    if (!isClosed) emit(const Locale('ar', ''));
     await localStorage.saveLanguage('ar');
     locator<ApiService>().updateLanguage('ar');
   }
 
   /// Sets the language to English
   Future<void> setEnglish() async {
-    emit(const Locale('en', ''));
+    if (!isClosed) emit(const Locale('en', ''));
     await localStorage.saveLanguage('en');
     locator<ApiService>().updateLanguage('en');
   }
