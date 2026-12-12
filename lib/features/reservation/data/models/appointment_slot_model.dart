@@ -53,17 +53,86 @@ class AppointmentDateModel {
     );
   }
 
+  /// Builds display fields from an ISO date (`yyyy-MM-dd`) when API labels are absent.
+  factory AppointmentDateModel.fromIsoDate(String date) {
+    final parsed = DateTime.tryParse(date);
+    if (parsed == null) {
+      return AppointmentDateModel(
+        id: date,
+        dayNameAr: '',
+        dayNameEn: '',
+        dayNumber: '',
+        monthYearLabel: '',
+      );
+    }
+    return AppointmentDateModel(
+      id: date,
+      dayNameAr: _weekdayNameAr(parsed.weekday),
+      dayNameEn: _weekdayNameEn(parsed.weekday),
+      dayNumber: '${parsed.day}',
+      monthYearLabel: _buildMonthYearLabel(date),
+    );
+  }
+
   String get displayDayName {
     final isArabic = AppTranslations().currentLocale.languageCode == 'ar';
-    return isArabic ? dayNameAr : dayNameEn;
+    final name = isArabic ? dayNameAr : dayNameEn;
+    if (name.isNotEmpty) return name;
+    final parsed = DateTime.tryParse(id);
+    if (parsed == null) return '';
+    return isArabic
+        ? _weekdayNameAr(parsed.weekday)
+        : _weekdayNameEn(parsed.weekday);
   }
 
   String get displayFullDate {
     final isArabic = AppTranslations().currentLocale.languageCode == 'ar';
-    if (isArabic) {
-      return '$dayNameAr، $dayNumber $monthYearLabel';
+    final dayName = displayDayName;
+    final number = dayNumber.isNotEmpty
+        ? dayNumber
+        : _dayNumberFromId(id);
+    final monthYear = monthYearLabel.isNotEmpty
+        ? monthYearLabel
+        : _buildMonthYearLabel(id);
+    final datePart = '$number $monthYear'.trim();
+    if (dayName.isNotEmpty && datePart.isNotEmpty) {
+      return isArabic ? '$dayName، $datePart' : '$dayName, $datePart';
     }
-    return '$dayNameEn, $dayNumber $monthYearLabel';
+    if (datePart.isNotEmpty) return datePart;
+    if (dayName.isNotEmpty) return dayName;
+    return id;
+  }
+
+  static String _dayNumberFromId(String date) {
+    final parsed = DateTime.tryParse(date);
+    if (parsed == null) return '';
+    return '${parsed.day}';
+  }
+
+  static String _weekdayNameEn(int weekday) {
+    const names = <String>[
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ];
+    return names[weekday - 1];
+  }
+
+  static String _weekdayNameAr(int weekday) {
+    const names = <String>[
+      'الإثنين',
+      'الثلاثاء',
+      'الأربعاء',
+      'الخميس',
+      'الجمعة',
+      'السبت',
+      'الأحد',
+    ];
+    return names[weekday - 1];
   }
 
   static String _buildMonthYearLabel(String date) {

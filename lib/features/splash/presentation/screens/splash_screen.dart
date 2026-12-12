@@ -1,8 +1,7 @@
+import 'package:banky/core/utils/assets.dart';
+import 'package:banky/features/base/presentation/screens/base_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:banky/core/utils/assets.dart';
-import 'package:banky/core/utils/theme_utils.dart';
-import 'package:banky/features/base/presentation/screens/base_screen.dart';
 import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -15,23 +14,19 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  static const Duration _splashDuration = Duration(seconds: 2);
+
   @override
   void initState() {
     super.initState();
-    _navigateToNextScreen();
-  }
-
-  void _navigateToNextScreen() {
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        context.go(BaseScreen.routeName);
-      }
+    Future.delayed(_splashDuration, () {
+      if (!mounted) return;
+      context.go(BaseScreen.routeName);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDark = ThemeUtils.isDark(context);
     return Scaffold(
       body: Center(
         child: Padding(
@@ -41,11 +36,9 @@ class _SplashScreenState extends State<SplashScreen> {
             duration: const Duration(milliseconds: 1000),
             curve: Curves.easeInOut,
             builder: (context, value, child) {
-              return Transform.scale(
-                scale: value,
-                child: Image.asset(isDark ? Assets.logo : Assets.logo),
-              );
+              return Transform.scale(scale: value, child: child);
             },
+            child: Image.asset(Assets.logo),
           ),
         ),
       ),

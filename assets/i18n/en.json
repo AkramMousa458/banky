@@ -315,5 +315,8 @@
   "res_cancel_booking_message": "Are you sure you want to cancel this booking? This action cannot be undone.",
   "res_cancel_booking_confirm": "Yes, Cancel",
   "res_cancel_booking_keep": "Keep Reservation",
-  "res_cancel_booking_success": "Reservation cancelled successfully"
+  "res_cancel_booking_success": "Reservation cancelled successfully",
+  "res_step_4_of_4": "Step 4 of 4",
+  "res_step_4_trailing": "Customer details",
+  "guide_app_bar_title": "Service Guide"
 }

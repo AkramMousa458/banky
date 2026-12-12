@@ -3,7 +3,6 @@ import 'package:banky/features/home/presentation/widgets/home_featured_services_
 import 'package:banky/features/home/presentation/widgets/home_footer_section.dart';
 import 'package:banky/features/home/presentation/widgets/home_hero_booking_card.dart';
 import 'package:banky/features/home/presentation/widgets/home_how_it_works_section.dart';
-import 'package:banky/features/home/presentation/widgets/home_quick_access_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,8 +21,6 @@ class HomeScreenBody extends StatelessWidget {
           const HomeHeroBookingCard(),
           SizedBox(height: 16.h),
           const HomeBookingStatusSection(),
-          SizedBox(height: 20.h),
-          const HomeQuickAccessSection(),
           SizedBox(height: 20.h),
           const HomeFeaturedServicesSection(),
           SizedBox(height: 16.h),

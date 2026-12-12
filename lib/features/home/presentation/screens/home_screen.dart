@@ -19,23 +19,24 @@ class HomeScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) =>
           locator<AppointmentsCubit>()..loadAppointments(upcoming: true),
-      child: Builder(
-        builder: (context) {
-          return Scaffold(
-            backgroundColor: isDark
-                ? AppColors.darkScaffold
-                : AppColors.lightScaffold,
-            appBar: const HomeAppBar(),
-            body: RefreshIndicator(
+      child: Scaffold(
+        backgroundColor: isDark
+            ? AppColors.darkScaffold
+            : AppColors.lightScaffold,
+        appBar: const HomeAppBar(),
+        body: Builder(
+          builder: (context) {
+            return RefreshIndicator(
               color: AppColors.skyBlue,
               backgroundColor: isDark ? AppColors.darkCard : AppColors.white,
-              onRefresh: () => context.read<AppointmentsCubit>().loadAppointments(
-                upcoming: true,
-              ),
+              onRefresh: () =>
+                  context.read<AppointmentsCubit>().loadAppointments(
+                    upcoming: true,
+                  ),
               child: const HomeScreenBody(),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

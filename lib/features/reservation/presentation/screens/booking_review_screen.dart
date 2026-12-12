@@ -1,13 +1,12 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
+import 'package:banky/core/utils/app_navigator.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/custom_snack_bar.dart';
 import 'package:banky/core/utils/service_locator.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/booking_app_bar.dart';
 import 'package:banky/core/widgets/custom_button.dart';
-import 'package:banky/core/widgets/custom_info_banner.dart';
-import 'package:banky/core/widgets/custom_status_badge.dart';
 import 'package:banky/features/base/presentation/screens/base_screen.dart';
 import 'package:banky/features/reservation/data/models/reservation_draft.dart';
 import 'package:banky/features/reservation/presentation/manager/booking_review_cubit.dart';
@@ -15,13 +14,12 @@ import 'package:banky/features/reservation/presentation/screens/booking_success_
 import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:banky/features/reservation/presentation/widgets/booking_review/review_sms_toggle_tile.dart';
 import 'package:banky/features/reservation/presentation/widgets/booking_review/review_summary_card.dart';
-import 'package:banky/features/reservation/presentation/widgets/reservation_header_title.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-/// Booking Review screen presenting full appointment summary, arrival rules, and SMS toggle.
+/// Booking Review screen with summary, SMS toggle, and confirm action.
 class BookingReviewScreen extends StatefulWidget {
   final ReservationDraft? draft;
 
@@ -54,28 +52,12 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
-  void _openSuccess(ReservationDraft confirmedDraft) {
-    final router = GoRouter.maybeOf(context);
-    if (router != null) {
-      context.push(BookingSuccessScreen.routeName, extra: confirmedDraft);
-      return;
-    }
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => BookingSuccessScreen(draft: confirmedDraft),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final isDark = ThemeUtils.isDark(context);
     final primaryText = isDark
         ? AppColors.darkTextPrimary
         : AppColors.lightTextPrimary;
-    final secondaryText = isDark
-        ? AppColors.darkTextSecondary
-        : AppColors.lightTextSecondary;
 
     return BlocProvider(
       create: (_) => locator<BookingReviewCubit>(),
@@ -95,7 +77,12 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
               phoneNumber: booking.phone,
               nationalId: booking.nationalId ?? _draft.nationalId,
             );
-            _openSuccess(confirmedDraft);
+            pushNamedOrPage(
+              context: context,
+              routeName: BookingSuccessScreen.routeName,
+              extra: confirmedDraft,
+              page: BookingSuccessScreen(draft: confirmedDraft),
+            );
           }
         },
         child: Scaffold(
@@ -113,44 +100,7 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    CustomStatusBadge(
-                      text: 'res_review_step_badge',
-                      leadingIcon: Icons.verified_outlined,
-                      backgroundColor: AppColors.skyBlueSoft,
-                      textColor: AppColors.skyBlue,
-                      iconColor: AppColors.skyBlue,
-                      borderRadius: 12.r,
-                    ),
-                    const Spacer(),
-                    Text(
-                      translate('res_ready_to_issue'),
-                      style: AppStyles.textstyle12.copyWith(
-                        fontSize: 11.5.sp,
-                        fontWeight: FontWeight.w500,
-                        color: secondaryText,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 14.h),
-                const ReservationHeaderTitle(
-                  titleKey: 'res_review_headline',
-                  subtitleKey: 'res_review_subtitle',
-                ),
-                SizedBox(height: 16.h),
                 ReviewSummaryCard(draft: _draft),
-                SizedBox(height: 14.h),
-                CustomInfoBanner(
-                  titleKey: 'res_arrival_instructions_title',
-                  messageKey: 'res_arrival_instructions_body',
-                  icon: Icons.info_outline_rounded,
-                  wrapIconInCircle: true,
-                  iconColor: AppColors.vipText,
-                  iconBackgroundColor: AppColors.vipBadgeBackground,
-                  backgroundColor: isDark ? AppColors.darkCard : AppColors.white,
-                ),
                 SizedBox(height: 12.h),
                 ReviewSmsToggleTile(
                   value: _sendSms,
@@ -167,11 +117,6 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                       backgroundColor: AppColors.navy,
                       textColor: AppColors.white,
                       isLoading: isSubmitting,
-                      icon: Icon(
-                        Icons.check_circle_outline_rounded,
-                        size: 19.sp,
-                        color: AppColors.skyBlueBright,
-                      ),
                       onPressed: isSubmitting
                           ? () {}
                           : () => context
@@ -184,14 +129,9 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                   },
                 ),
                 SizedBox(height: 10.h),
-                TextButton.icon(
+                TextButton(
                   onPressed: _onEditBooking,
-                  icon: Icon(
-                    Icons.edit_calendar_outlined,
-                    size: 17.sp,
-                    color: primaryText,
-                  ),
-                  label: Text(
+                  child: Text(
                     translate('res_edit_booking_details'),
                     style: AppStyles.textstyle12.copyWith(
                       fontSize: 12.5.sp,
@@ -200,7 +140,6 @@ class _BookingReviewScreenState extends State<BookingReviewScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 16.h),
               ],
             ),
           ),

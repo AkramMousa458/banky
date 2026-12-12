@@ -315,5 +315,8 @@
   "res_cancel_booking_message": "هل أنت متأكد من إلغاء هذا الحجز؟ لا يمكن التراجع عن هذا الإجراء.",
   "res_cancel_booking_confirm": "نعم، إلغاء",
   "res_cancel_booking_keep": "الإبقاء على الحجز",
-  "res_cancel_booking_success": "تم إلغاء الحجز بنجاح"
+  "res_cancel_booking_success": "تم إلغاء الحجز بنجاح",
+  "res_step_4_of_4": "الخطوة 4 من 4",
+  "res_step_4_trailing": "بيانات العميل",
+  "guide_app_bar_title": "دليل الخدمة"
 }

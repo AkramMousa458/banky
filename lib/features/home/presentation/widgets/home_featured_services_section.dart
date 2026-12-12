@@ -6,11 +6,11 @@ import 'package:banky/core/widgets/custom_button.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
 import 'package:banky/core/widgets/custom_status_badge.dart';
+import 'package:banky/core/utils/app_navigator.dart';
 import 'package:banky/features/reservation/data/models/reservation_draft.dart';
 import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 /// Displays featured branch services with instant booking actions and VIP highlight.
 class HomeFeaturedServicesSection extends StatelessWidget {
@@ -99,15 +99,11 @@ class _FeaturedServiceTile extends StatelessWidget {
 
   void _openBooking(BuildContext context) {
     final draft = ReservationDraft.initial(preselectedServiceId: serviceId);
-    final router = GoRouter.maybeOf(context);
-    if (router != null) {
-      context.push(BranchSelectionScreen.routeName, extra: draft);
-      return;
-    }
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => BranchSelectionScreen(initialDraft: draft),
-      ),
+    pushNamedOrPage(
+      context: context,
+      routeName: BranchSelectionScreen.routeName,
+      extra: draft,
+      page: BranchSelectionScreen(initialDraft: draft),
     );
   }
 
