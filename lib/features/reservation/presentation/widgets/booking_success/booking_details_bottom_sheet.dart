@@ -94,20 +94,20 @@ class BookingDetailsBottomSheet extends StatelessWidget {
             _DetailLine(
               label: translate('res_branch_name_label'),
               value:
-                  '${translate(draft.branch.nameKey)} (${translate(draft.branch.areaKey)})',
+                  '${draft.branch.displayName} (${draft.branch.displayArea})',
               primaryText: primaryText,
               secondaryText: secondaryText,
             ),
             _DetailLine(
               label: translate('res_service_type_label'),
-              value: translate(draft.service.titleKey),
+              value: draft.service.displayName,
               primaryText: primaryText,
               secondaryText: secondaryText,
             ),
             _DetailLine(
               label: translate('res_appointment_datetime_label'),
               value:
-                  '${translate(draft.date.fullDateKey)} - ${translate(draft.timeSlot.timeKey)}',
+                  '${draft.date.displayFullDate} - ${draft.timeSlot.displayTime}',
               primaryText: primaryText,
               secondaryText: secondaryText,
             ),

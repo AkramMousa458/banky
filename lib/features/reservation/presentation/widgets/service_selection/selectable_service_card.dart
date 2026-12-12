@@ -1,4 +1,3 @@
-import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
@@ -66,7 +65,7 @@ class SelectableServiceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  translate(service.titleKey),
+                  service.displayName,
                   style: AppStyles.textstyle14Bold.copyWith(
                     fontSize: 14.5.sp,
                     color: primaryText,
@@ -74,7 +73,7 @@ class SelectableServiceCard extends StatelessWidget {
                 ),
                 SizedBox(height: 5.h),
                 Text(
-                  translate(service.descriptionKey),
+                  service.displayDescription,
                   style: AppStyles.textstyle12.copyWith(
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w400,
@@ -82,11 +81,16 @@ class SelectableServiceCard extends StatelessWidget {
                     color: secondaryText,
                   ),
                 ),
-                if (service.badgeKey != null) ...[
+                if (service.isVip || service.durationBadge != null) ...[
                   SizedBox(height: 8.h),
                   CustomStatusBadge(
-                    text: service.badgeKey!,
-                    leadingIcon: service.badgeIcon,
+                    text: service.isVip
+                        ? 'res_srv_vip_badge'
+                        : service.durationBadge!,
+                    translateText: service.isVip,
+                    leadingIcon: service.isVip
+                        ? Icons.workspace_premium_outlined
+                        : Icons.access_time_rounded,
                     backgroundColor: service.isVip
                         ? AppColors.vipBadgeBackground
                         : (isDark

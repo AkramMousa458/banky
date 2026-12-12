@@ -1,6 +1,9 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/language/language_cubit.dart';
 import 'package:banky/core/utils/local_storage.dart';
+import 'package:banky/features/appointments/presentation/screens/my_appointments_screen.dart';
+import 'package:banky/features/base/presentation/screens/base_screen.dart';
+import 'package:banky/features/branches/presentation/screens/branches_screen.dart';
 import 'package:banky/features/reservation/data/models/reservation_draft.dart';
 import 'package:banky/features/reservation/presentation/screens/appointment_selection_screen.dart';
 import 'package:banky/features/reservation/presentation/screens/booking_review_screen.dart';
@@ -265,4 +268,66 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'BaseScreen switches between Home, My Appointments, and Branches in AR and EN',
+    (tester) async {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+
+      for (final locale in const [Locale('ar', ''), Locale('en', '')]) {
+        final isAr = locale.languageCode == 'ar';
+
+        await pumpScreen(
+          tester,
+          locale: locale,
+          home: const BaseScreen(),
+        );
+
+        expect(find.text(isAr ? 'الرئيسية' : 'Home'), findsOneWidget);
+        expect(find.text(isAr ? 'مواعيدي' : 'My Appointments'), findsOneWidget);
+        expect(find.text(isAr ? 'الفروع' : 'Branches'), findsOneWidget);
+
+        await tester.tap(find.text(isAr ? 'مواعيدي' : 'My Appointments'));
+        await tester.pumpAndSettle();
+        expect(find.byType(MyAppointmentsScreen), findsOneWidget);
+        expect(
+          find.text(isAr ? 'سجل جميع المواعيد' : 'Appointments History'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text(isAr ? 'الفروع' : 'Branches'));
+        await tester.pumpAndSettle();
+        expect(find.byType(BranchesScreen), findsOneWidget);
+        expect(
+          find.text(isAr ? 'قائمة فروع البنك' : 'Branches Directory'),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
+
+  testWidgets('Tapping help icon in BookingAppBar opens BookingHelpDialog', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await pumpScreen(
+      tester,
+      locale: const Locale('en', ''),
+      home: const BranchSelectionScreen(),
+    );
+
+    await tester.tap(find.byIcon(Icons.help_outline_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Help & Support'), findsOneWidget);
+    expect(find.text('24/7 Call Center (19623)'), findsOneWidget);
+    expect(find.text('Booking User Guide'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

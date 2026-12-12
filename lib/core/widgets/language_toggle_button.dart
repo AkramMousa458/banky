@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/language/language_cubit.dart';
+import 'package:banky/core/utils/app_styles.dart';
 
 /// A reusable language toggle button widget
 class LanguageToggleButton extends StatelessWidget {
@@ -48,7 +49,7 @@ class LanguageToggleButton extends StatelessWidget {
                 SizedBox(width: 4.w),
                 Text(
                   isArabic ? '🇪🇬' : '🇺🇸',
-                  style: TextStyle(
+                  style: AppStyles.textstyle14.copyWith(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
                     color: Theme.of(context).appBarTheme.foregroundColor,

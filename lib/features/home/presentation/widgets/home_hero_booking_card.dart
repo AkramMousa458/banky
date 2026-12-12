@@ -119,7 +119,7 @@ class _HeroBookNowButton extends StatelessWidget {
             PositionedDirectional(
               top: 0,
               bottom: 0,
-              end: 0,
+              start: 0,
               child: Container(width: 4.w, color: AppColors.skyBlueBright),
             ),
             Material(

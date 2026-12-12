@@ -1,4 +1,3 @@
-import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
@@ -66,7 +65,7 @@ class RegionFilterChipsBar extends StatelessWidget {
                       SizedBox(width: 5.w),
                     ],
                     Text(
-                      translate(region.labelKey),
+                      region.displayName,
                       style: AppStyles.textstyle12.copyWith(
                         fontSize: 12.sp,
                         fontWeight: isSelected

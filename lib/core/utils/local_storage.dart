@@ -79,6 +79,13 @@ class LocalStorage {
   /// Retrieves the user's language preference
   String? get language => getString(AppConstants.languageKey);
 
+  /// Saves the last phone number used for bookings.
+  Future<bool> saveCustomerPhone(String phone) =>
+      setString(AppConstants.customerPhoneKey, phone);
+
+  /// Retrieves the last phone number used for bookings.
+  String? get customerPhone => getString(AppConstants.customerPhoneKey);
+
   // ================== App State ================== //
 
   /// Checks if it's the user's first launch

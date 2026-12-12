@@ -1,4 +1,3 @@
-import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
@@ -63,7 +62,7 @@ class SelectableBranchCard extends StatelessWidget {
                   runSpacing: 4.h,
                   children: [
                     Text(
-                      translate(branch.nameKey),
+                      branch.displayName,
                       style: AppStyles.textstyle14Bold.copyWith(
                         fontSize: 14.sp,
                         color: primaryText,
@@ -89,7 +88,7 @@ class SelectableBranchCard extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  translate(branch.shortAddressKey),
+                  branch.displayAddress,
                   style: AppStyles.textstyle12.copyWith(
                     fontSize: 11.5.sp,
                     fontWeight: FontWeight.w400,

@@ -72,14 +72,14 @@ class AppointmentTicketSummaryCard extends StatelessWidget {
                   _SummaryDetailRow(
                     icon: Icons.account_balance_rounded,
                     labelKey: 'res_selected_branch_title',
-                    value: translate(draft.branch.nameKey),
+                    value: draft.branch.displayName,
                     isDark: isDark,
                   ),
                   SizedBox(height: 12.h),
                   _SummaryDetailRow(
                     icon: Icons.support_agent_rounded,
                     labelKey: 'res_transaction_type_title',
-                    value: translate(draft.service.titleKey),
+                    value: draft.service.displayName,
                     isDark: isDark,
                   ),
                   SizedBox(height: 12.h),
@@ -87,7 +87,7 @@ class AppointmentTicketSummaryCard extends StatelessWidget {
                     icon: Icons.event_available_rounded,
                     labelKey: 'res_selected_datetime_title',
                     value:
-                        '${translate(draft.date.fullDateKey)} - ${translate(draft.timeSlot.timeKey)}',
+                        '${draft.date.displayFullDate} - ${draft.timeSlot.displayTime}',
                     valueColor: AppColors.skyBlue,
                     isDark: isDark,
                   ),

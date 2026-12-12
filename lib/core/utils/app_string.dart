@@ -1,4 +1,4 @@
 class AppString {
   static const String fontFamily = 'Alexandria';
-  static const String baseUrl = 'http://food-guide.online/';
+  static const String baseUrl = 'https://bank-booking-backend.vercel.app/api/';
 }

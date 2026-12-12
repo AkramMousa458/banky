@@ -3,6 +3,7 @@ import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/assets.dart';
 import 'package:banky/core/utils/theme_utils.dart';
+import 'package:banky/core/widgets/booking_help_dialog.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/language_toggle_button.dart';
 import 'package:flutter/material.dart';
@@ -14,11 +15,13 @@ class BookingAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String subtitleKey;
   final bool showBackButton;
   final VoidCallback? onBackPressed;
+  final bool isHome;
 
   const BookingAppBar({
     super.key,
     this.titleKey = 'home_app_bar_title',
     this.subtitleKey = 'home_app_bar_subtitle',
+    this.isHome = true,
     this.showBackButton = false,
     this.onBackPressed,
   });
@@ -66,94 +69,119 @@ class BookingAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 SizedBox(width: 6.w),
               ],
-              Image.asset(
-                Assets.logo,
-                height: 36.h,
-                fit: BoxFit.contain,
-                errorBuilder: (_, _, _) => CustomIconContainer(
-                  size: 36.w,
-                  borderRadius: 10.r,
-                  backgroundColor: AppColors.navy,
-                  icon: Icons.account_balance_rounded,
-                  iconColor: AppColors.white,
-                  iconSize: 18.sp,
-                ),
-              ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      translate(titleKey),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppStyles.textstyle12.copyWith(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: primaryText,
-                      ),
+              if (!isHome) ...[
+                Expanded(
+                  child: Text(
+                    translate(titleKey),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppStyles.textstyle12.copyWith(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: primaryText,
                     ),
-                    Text(
-                      translate(subtitleKey),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppStyles.textstyle10.copyWith(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.w500,
-                        color: secondaryText,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-              SizedBox(width: 8.w),
-              Material(
-                color: isDark ? AppColors.darkInputFill : AppColors.surfaceMuted,
-                borderRadius: BorderRadius.circular(10.r),
-                child: InkWell(
-                  onTap: () => LanguageToggleButton.toggle(context),
+                SizedBox(width: 10.w),
+              ],
+              if (isHome) ...[
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 42.w,
+                    maxHeight: 36.h,
+                  ),
+                  child: Image.asset(
+                    Assets.logo,
+                    height: 36.h,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => CustomIconContainer(
+                      size: 36.w,
+                      borderRadius: 10.r,
+                      backgroundColor: AppColors.navy,
+                      icon: Icons.account_balance_rounded,
+                      iconColor: AppColors.white,
+                      iconSize: 18.sp,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        translate(titleKey),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppStyles.textstyle12.copyWith(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
+                          color: primaryText,
+                        ),
+                      ),
+                      Text(
+                        translate(subtitleKey),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppStyles.textstyle10.copyWith(
+                          fontSize: 10.sp,
+                          fontWeight: FontWeight.w500,
+                          color: secondaryText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 8.w),
+                Material(
+                  color: isDark
+                      ? AppColors.darkInputFill
+                      : AppColors.surfaceMuted,
                   borderRadius: BorderRadius.circular(10.r),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 11.w,
-                      vertical: 8.h,
-                    ),
-                    child: Text(
-                      isArabic ? 'EN' : 'AR',
-                      style: AppStyles.textstyle12.copyWith(
-                        fontSize: 11.sp,
-                        fontWeight: FontWeight.w700,
-                        color: primaryText,
+                  child: InkWell(
+                    onTap: () => LanguageToggleButton.toggle(context),
+                    borderRadius: BorderRadius.circular(10.r),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 11.w,
+                        vertical: 8.h,
+                      ),
+                      child: Text(
+                        isArabic ? 'EN' : 'AR',
+                        style: AppStyles.textstyle12.copyWith(
+                          fontSize: 11.sp,
+                          fontWeight: FontWeight.w700,
+                          color: primaryText,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              SizedBox(width: 8.w),
-              CustomIconContainer(
-                isCircle: true,
-                size: 34.w,
-                backgroundColor: AppColors.transparent,
-                borderColor: isDark
-                    ? AppColors.darkInputFill
-                    : AppColors.lightBorder,
-                icon: Icons.help_outline_rounded,
-                iconColor: primaryText,
-                iconSize: 18.sp,
-                onTap: () {},
-              ),
-              SizedBox(width: 8.w),
-              CustomIconContainer(
-                isCircle: true,
-                size: 34.w,
-                backgroundColor: AppColors.navy,
-                icon: Icons.person_outline_rounded,
-                iconColor: AppColors.white,
-                iconSize: 18.sp,
-                onTap: () {},
-              ),
+                SizedBox(width: 8.w),
+                CustomIconContainer(
+                  isCircle: true,
+                  size: 34.w,
+                  backgroundColor: AppColors.transparent,
+                  borderColor: isDark
+                      ? AppColors.darkInputFill
+                      : AppColors.lightBorder,
+                  icon: Icons.help_outline_rounded,
+                  iconColor: primaryText,
+                  iconSize: 18.sp,
+                  onTap: () => BookingHelpDialog.show(context),
+                ),
+                SizedBox(width: 8.w),
+                // CustomIconContainer(
+                //   isCircle: true,
+                //   size: 34.w,
+                //   backgroundColor: AppColors.navy,
+                //   icon: Icons.person_outline_rounded,
+                //   iconColor: AppColors.white,
+                //   iconSize: 18.sp,
+                //   onTap: () {},
+                // ),
+              ],
             ],
           ),
         ),

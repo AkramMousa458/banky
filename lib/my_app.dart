@@ -1,6 +1,8 @@
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/language/language_cubit.dart';
 import 'package:banky/core/router/app_router.dart';
+import 'package:banky/core/theme/theme_dark.dart';
+import 'package:banky/core/theme/theme_light.dart';
 import 'package:banky/core/utils/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -27,6 +29,9 @@ class MyApp extends StatelessWidget {
             return MaterialApp.router(
               routerConfig: AppRouter.router,
               debugShowCheckedModeBanner: false,
+              theme: lightTheme,
+              darkTheme: darkTheme,
+              themeMode: ThemeMode.system,
               locale: locale,
               localizationsDelegates: [
                 localizationDelegate,

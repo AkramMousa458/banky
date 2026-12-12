@@ -85,7 +85,7 @@ class ReviewSummaryCard extends StatelessWidget {
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              translate(draft.branch.nameKey),
+                              draft.branch.displayName,
                               style: AppStyles.textstyle14Bold.copyWith(
                                 fontSize: 14.5.sp,
                                 color: primaryText,
@@ -96,7 +96,8 @@ class ReviewSummaryCard extends StatelessWidget {
                       ),
                       SizedBox(width: 8.w),
                       CustomStatusBadge(
-                        text: draft.branch.areaKey,
+                        text: draft.branch.displayArea,
+                        translateText: false,
                         backgroundColor: mutedSurface,
                         textColor: secondaryText,
                         borderRadius: 10.r,
@@ -129,7 +130,7 @@ class ReviewSummaryCard extends StatelessWidget {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: Text(
-                            translate(draft.branch.fullAddressKey),
+                            draft.branch.displayAddress,
                             style: AppStyles.textstyle12.copyWith(
                               fontSize: 11.5.sp,
                               fontWeight: FontWeight.w500,
@@ -170,7 +171,7 @@ class ReviewSummaryCard extends StatelessWidget {
                             ),
                             SizedBox(height: 2.h),
                             Text(
-                              translate(draft.service.titleKey),
+                              draft.service.displayName,
                               style: AppStyles.textstyle14Bold.copyWith(
                                 fontSize: 14.sp,
                                 color: primaryText,
@@ -178,7 +179,7 @@ class ReviewSummaryCard extends StatelessWidget {
                             ),
                             SizedBox(height: 3.h),
                             Text(
-                              translate(draft.service.descriptionKey),
+                              draft.service.displayDescription,
                               style: AppStyles.textstyle12.copyWith(
                                 fontSize: 11.sp,
                                 fontWeight: FontWeight.w400,
@@ -203,7 +204,7 @@ class ReviewSummaryCard extends StatelessWidget {
                           child: _DateTimeBox(
                             icon: Icons.calendar_today_outlined,
                             labelKey: 'res_visit_date_title',
-                            value: translate(draft.date.fullDateKey),
+                            value: draft.date.displayFullDate,
                             subLabel: translate('res_official_working_day'),
                             backgroundColor: mutedSurface,
                             primaryText: primaryText,
@@ -216,7 +217,7 @@ class ReviewSummaryCard extends StatelessWidget {
                           child: _DateTimeBox(
                             icon: Icons.access_time_rounded,
                             labelKey: 'res_selected_time_title',
-                            value: translate(draft.timeSlot.timeKey),
+                            value: draft.timeSlot.displayTime,
                             subLabel: translate(draft.timeSlot.periodShortKey),
                             backgroundColor: mutedSurface,
                             primaryText: primaryText,

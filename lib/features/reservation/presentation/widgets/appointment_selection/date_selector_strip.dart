@@ -51,7 +51,7 @@ class DateSelectorStrip extends StatelessWidget {
               ),
             ),
             Text(
-              translate(selectedDate.monthYearKey),
+              selectedDate.monthYearLabel,
               style: AppStyles.textstyle12.copyWith(
                 fontSize: 11.5.sp,
                 fontWeight: FontWeight.w500,
@@ -100,7 +100,7 @@ class DateSelectorStrip extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          translate(date.dayNameKey),
+                          date.displayDayName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppStyles.textstyle10.copyWith(

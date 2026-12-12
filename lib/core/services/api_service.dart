@@ -43,8 +43,8 @@ class ApiService {
     _language = locator<LocalStorage>().language ?? 'ar';
   }
 
-  /// Makes a GET request.
-  Future<Map<String, dynamic>> get({
+  /// Makes a GET request. Response may be a Map or a List.
+  Future<dynamic> get({
     required String endPoint,
     Map<String, dynamic>? queryParameters,
   }) async {
@@ -58,7 +58,7 @@ class ApiService {
         options: Options(headers: _buildHeaders()),
       );
       _logResponse(response);
-      return response.data as Map<String, dynamic>;
+      return response.data;
     } on DioException catch (e) {
       _logError(e, uri);
       rethrow;
@@ -69,7 +69,7 @@ class ApiService {
   }
 
   /// Makes a POST request.
-  Future<Map<String, dynamic>> post({
+  Future<dynamic> post({
     required String endPoint,
     required dynamic data,
     bool isMultipart = false,
@@ -90,7 +90,7 @@ class ApiService {
         ),
       );
       _logResponse(response);
-      return response.data as Map<String, dynamic>;
+      return response.data;
     } on DioException catch (e) {
       _logError(e, uri);
       rethrow;
@@ -98,7 +98,7 @@ class ApiService {
   }
 
   /// Makes a PUT request.
-  Future<Map<String, dynamic>> update({
+  Future<dynamic> update({
     required String endPoint,
     required dynamic data,
   }) async {
@@ -112,7 +112,7 @@ class ApiService {
         options: Options(headers: _buildHeaders()),
       );
       _logResponse(response);
-      return response.data as Map<String, dynamic>;
+      return response.data;
     } on DioException catch (e) {
       _logError(e, uri);
       rethrow;
@@ -120,7 +120,7 @@ class ApiService {
   }
 
   /// Makes a PATCH request.
-  Future<Map<String, dynamic>> patch({
+  Future<dynamic> patch({
     required String endPoint,
     required dynamic data,
     bool isMultipart = false,
@@ -141,7 +141,7 @@ class ApiService {
         ),
       );
       _logResponse(response);
-      return response.data as Map<String, dynamic>;
+      return response.data;
     } on DioException catch (e) {
       _logError(e, uri);
       rethrow;
@@ -149,7 +149,7 @@ class ApiService {
   }
 
   /// Makes a DELETE request.
-  Future<Map<String, dynamic>> delete({required String endPoint}) async {
+  Future<dynamic> delete({required String endPoint}) async {
     await _initialize();
     final uri = _buildUri(endPoint);
     _logRequest('DELETE', uri);
@@ -159,7 +159,7 @@ class ApiService {
         options: Options(headers: _buildHeaders()),
       );
       _logResponse(response);
-      return response.data as Map<String, dynamic>;
+      return response.data;
     } on DioException catch (e) {
       _logError(e, uri);
       rethrow;

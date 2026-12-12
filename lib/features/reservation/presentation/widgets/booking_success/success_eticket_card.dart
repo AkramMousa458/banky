@@ -172,15 +172,15 @@ class SuccessETicketCard extends StatelessWidget {
                   _TicketDetailRow(
                     icon: Icons.storefront_outlined,
                     labelKey: 'res_branch_name_label',
-                    value: translate(draft.branch.nameKey),
-                    subtitle: translate(draft.branch.fullAddressKey),
+                    value: draft.branch.displayName,
+                    subtitle: draft.branch.displayAddress,
                     isDark: isDark,
                   ),
                   SizedBox(height: 14.h),
                   _TicketDetailRow(
                     icon: Icons.manage_accounts_outlined,
                     labelKey: 'res_service_type_label',
-                    value: translate(draft.service.titleKey),
+                    value: draft.service.displayName,
                     isDark: isDark,
                   ),
                   SizedBox(height: 14.h),
@@ -188,7 +188,7 @@ class SuccessETicketCard extends StatelessWidget {
                     icon: Icons.event_available_rounded,
                     labelKey: 'res_appointment_datetime_label',
                     value:
-                        '${translate(draft.date.fullDateKey)} - ${translate(draft.timeSlot.timeKey)}',
+                        '${draft.date.displayFullDate} - ${draft.timeSlot.displayTime}',
                     valueColor: AppColors.skyBlue,
                     isDark: isDark,
                   ),

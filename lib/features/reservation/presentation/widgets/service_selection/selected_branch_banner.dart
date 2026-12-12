@@ -58,7 +58,7 @@ class SelectedBranchBanner extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  '${translate(branch.nameKey)} (${translate(branch.areaKey)})',
+                  '${branch.displayName} (${branch.displayArea})',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppStyles.textstyle14Bold.copyWith(

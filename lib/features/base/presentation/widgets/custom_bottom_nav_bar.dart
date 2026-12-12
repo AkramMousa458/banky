@@ -5,8 +5,7 @@ import 'package:banky/core/utils/theme_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
-
+/// Bottom navigation bar with Home, My Appointments, and Branches tabs.
 class CustomBottomNavBar extends StatelessWidget {
   final int selectedIndex;
   final Function(int) onTap;
@@ -20,11 +19,11 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = ThemeUtils.isDark(context);
-    final primaryColor = Theme.of(context).primaryColor;
+    final activeColor = isDark ? AppColors.skyBlueBright : AppColors.navy;
 
     return Container(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom > 0 ? 0 : 10.h,
+        bottom: MediaQuery.of(context).padding.bottom > 0 ? 0 : 8.h,
       ),
       decoration: BoxDecoration(
         color: isDark ? AppColors.darkCard : AppColors.white,
@@ -37,69 +36,33 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       child: SafeArea(
         child: SizedBox(
-          height: 65.h,
+          height: 64.h,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _buildNavItem(
-                context: context,
-                icon: Icons.home_filled,
-                selectedIcon: Icons.home,
-                label: 'home',
-                fallbackText: 'الرئيسية',
+                icon: Icons.home_outlined,
+                selectedIcon: Icons.home_rounded,
+                labelKey: 'home',
                 index: 0,
                 isDark: isDark,
-                primaryColor: primaryColor,
+                activeColor: activeColor,
               ),
               _buildNavItem(
-                context: context,
-                icon: Icons.format_list_bulleted,
-                selectedIcon: Icons.format_list_bulleted,
-                label: 'services_nav_title',
-                fallbackText: 'الخدمات',
+                icon: Icons.calendar_month_outlined,
+                selectedIcon: Icons.calendar_month_rounded,
+                labelKey: 'my_appointments',
                 index: 1,
                 isDark: isDark,
-                primaryColor: primaryColor,
+                activeColor: activeColor,
               ),
               _buildNavItem(
-                context: context,
-                icon: Icons.calculate_outlined,
-                selectedIcon: Icons.calculate_rounded,
-                label: 'calculator',
-                fallbackText: 'الحاسبة',
+                icon: Icons.account_balance_outlined,
+                selectedIcon: Icons.account_balance_rounded,
+                labelKey: 'branches',
                 index: 2,
                 isDark: isDark,
-                primaryColor: primaryColor,
-              ),
-              _buildNavItem(
-                context: context,
-                icon: Icons.favorite_border_rounded,
-                selectedIcon: Icons.favorite_rounded,
-                label: 'favorites',
-                fallbackText: 'المفضلة',
-                index: 3,
-                isDark: isDark,
-                primaryColor: primaryColor,
-              ),
-              _buildNavItem(
-                context: context,
-                icon: Icons.calendar_month_outlined,
-                selectedIcon: Icons.calendar_month,
-                label: 'booking',
-                fallbackText: 'حجز',
-                index: 4,
-                isDark: isDark,
-                primaryColor: primaryColor,
-              ),
-              _buildNavItem(
-                context: context,
-                icon: Icons.phone_outlined,
-                selectedIcon: Icons.phone,
-                label: 'contact',
-                fallbackText: 'تواصل',
-                index: 5,
-                isDark: isDark,
-                primaryColor: primaryColor,
+                activeColor: activeColor,
               ),
             ],
           ),
@@ -109,25 +72,17 @@ class CustomBottomNavBar extends StatelessWidget {
   }
 
   Widget _buildNavItem({
-    required BuildContext context,
     required IconData icon,
     required IconData selectedIcon,
-    required String label,
-    required String fallbackText,
+    required String labelKey,
     required int index,
     required bool isDark,
-    required Color primaryColor,
+    required Color activeColor,
   }) {
     final isSelected = selectedIndex == index;
     final color = isSelected
-        ? primaryColor
+        ? activeColor
         : (isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary);
-
-    // Using translate, if it simply returns the key because it isn't defined yet, we fall back to the direct Arabic string.
-    String translatedText = translate(label);
-    if (translatedText == label) {
-      translatedText = fallbackText;
-    }
 
     return Expanded(
       child: GestureDetector(
@@ -136,24 +91,38 @@ class CustomBottomNavBar extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimatedSwitcher(
+            AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              child: Icon(
-                isSelected ? selectedIcon : icon,
-                key: ValueKey(isSelected),
-                color: color,
-                size: 26.sp,
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 4.h),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? activeColor.withValues(alpha: isDark ? 0.16 : 0.08)
+                    : AppColors.transparent,
+                borderRadius: BorderRadius.circular(14.r),
+              ),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: Icon(
+                  isSelected ? selectedIcon : icon,
+                  key: ValueKey(isSelected),
+                  color: color,
+                  size: 24.sp,
+                ),
               ),
             ),
-            // SizedBox(height: 4.h),
+            SizedBox(height: 3.h),
             AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 200),
               style: AppStyles.textstyle10.copyWith(
                 color: color,
-                fontSize: 10.sp,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                fontSize: 10.5.sp,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
               ),
-              child: Text(translatedText),
+              child: Text(
+                translate(labelKey),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

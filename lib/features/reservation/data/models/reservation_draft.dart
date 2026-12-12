@@ -1,4 +1,3 @@
-import 'package:banky/features/reservation/data/datasources/reservation_mock_data.dart';
 import 'package:banky/features/reservation/data/models/appointment_slot_model.dart';
 import 'package:banky/features/reservation/data/models/booking_service_model.dart';
 import 'package:banky/features/reservation/data/models/branch_model.dart';
@@ -27,27 +26,20 @@ class ReservationDraft {
     this.phoneNumber = '',
     this.nationalId = '',
     this.sendSmsNotification = true,
-    this.digitalCode = 'NBE-8942-CAI',
-    this.referenceNumber = 'NBE-84920',
+    this.digitalCode = '',
+    this.referenceNumber = '',
   });
 
   factory ReservationDraft.initial({String? preselectedServiceId}) {
-    final defaultBranch = ReservationMockData.branches.first;
-    final defaultService = preselectedServiceId == null
-        ? ReservationMockData.services.first
-        : ReservationMockData.services.firstWhere(
-            (item) => item.id == preselectedServiceId,
-            orElse: () => ReservationMockData.services.first,
-          );
-    final defaultDate = ReservationMockData.dates[1];
-    final defaultSlot = ReservationMockData.morningSlots[1];
-
+    final service = preselectedServiceId == null
+        ? BookingServiceModel.placeholder()
+        : BookingServiceModel.placeholder().copyWithId(preselectedServiceId);
     return ReservationDraft(
-      selectedRegionId: defaultBranch.regionId,
-      branch: defaultBranch,
-      service: defaultService,
-      date: defaultDate,
-      timeSlot: defaultSlot,
+      selectedRegionId: '',
+      branch: BranchModel.placeholder(),
+      service: service,
+      date: AppointmentDateModel.placeholder(),
+      timeSlot: TimeSlotModel.placeholder(),
     );
   }
 
@@ -76,6 +68,20 @@ class ReservationDraft {
       sendSmsNotification: sendSmsNotification ?? this.sendSmsNotification,
       digitalCode: digitalCode ?? this.digitalCode,
       referenceNumber: referenceNumber ?? this.referenceNumber,
+    );
+  }
+}
+
+extension on BookingServiceModel {
+  BookingServiceModel copyWithId(String id) {
+    return BookingServiceModel(
+      id: id,
+      nameAr: nameAr,
+      nameEn: nameEn,
+      descriptionAr: descriptionAr,
+      averageMinutes: averageMinutes,
+      isVip: isVip,
+      icon: icon,
     );
   }
 }

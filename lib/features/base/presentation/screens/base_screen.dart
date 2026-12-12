@@ -1,9 +1,8 @@
-import 'package:banky/core/language/app_translations.dart';
+import 'package:banky/features/appointments/presentation/screens/my_appointments_screen.dart';
 import 'package:banky/features/base/presentation/widgets/custom_bottom_nav_bar.dart';
+import 'package:banky/features/branches/presentation/screens/branches_screen.dart';
 import 'package:banky/features/home/presentation/screens/home_screen.dart';
-import 'package:banky/features/reservation/presentation/screens/branch_selection_screen.dart';
 import 'package:flutter/material.dart';
-
 
 class BaseScreen extends StatefulWidget {
   const BaseScreen({super.key});
@@ -23,27 +22,15 @@ class BaseScreen extends StatefulWidget {
 class _BaseScreenState extends State<BaseScreen> {
   int _selectedIndex = 0;
 
-  final List<Widget> _screens = [
-    const HomeScreen(),
-    const _PlaceholderTabScreen(translationKey: 'services_nav_title'),
-    const _PlaceholderTabScreen(translationKey: 'calculator'),
-    const _PlaceholderTabScreen(translationKey: 'favorites'),
-    const BranchSelectionScreen(showBackButton: false),
-    const _PlaceholderTabScreen(translationKey: 'contact'),
+  final List<Widget> _screens = const [
+    HomeScreen(),
+    MyAppointmentsScreen(),
+    BranchesScreen(),
   ];
-
-  @override
-  void initState() {
-    super.initState();
-  }
 
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
-      // if (_selectedIndex == 0) {
-      //   locator<ServicesCubit>().fetchServices();
-      //   locator<ContactCubit>().fetchContacts();
-      // }
     });
   }
 
@@ -64,7 +51,6 @@ class _BaseScreenState extends State<BaseScreen> {
           _goToHome();
         }
       },
-      // Re-add MultiBlocProvider here once tab cubits are registered.
       child: Scaffold(
         body: _screens[_selectedIndex],
         bottomNavigationBar: CustomBottomNavBar(
@@ -72,20 +58,6 @@ class _BaseScreenState extends State<BaseScreen> {
           onTap: _onItemTapped,
         ),
       ),
-    );
-  }
-}
-
-class _PlaceholderTabScreen extends StatelessWidget {
-  final String translationKey;
-
-  const _PlaceholderTabScreen({required this.translationKey});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(translate(translationKey))),
-      body: Center(child: Text(translate(translationKey))),
     );
   }
 }

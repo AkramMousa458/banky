@@ -212,7 +212,7 @@ class _TimeSlotPill extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        translate(slot.timeKey),
+                        slot.displayTime,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppStyles.textstyle12.copyWith(
@@ -238,7 +238,7 @@ class _TimeSlotPill extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      translate(slot.timeKey),
+                      slot.displayTime,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppStyles.textstyle12.copyWith(

@@ -1,11 +1,15 @@
 class Endpoint {
-  static const String requestPhoneOtp = 'api/v1/auth/request-phone-otp';
-  static const String verifyPhone = 'api/v1/auth/verify-phone';
-  static const String refreshToken = 'api/v1/auth/refresh-token';
-  static const String getProfile = 'api/v1/users/profile/me';
-  static const String updateProfile = 'api/v1/users/profile/me';
-  static const String profileImage = 'api/v1/users/profile/me/photo';
-  static const String requestEmailOtp = 'api/v1/auth/request-email-otp';
-  static const String verifyEmail = 'api/v1/auth/verify-email';
-  static const String addresses = 'api/v1/users/addresses';
+  static const String regions = 'regions';
+  static const String branches = 'branches';
+  static const String nearestBranch = 'branches/nearest';
+  static String branchById(int id) => 'branches/$id';
+  static String branchDates(int id) => 'branches/$id/dates';
+  static String branchSlots(int id) => 'branches/$id/slots';
+  static const String services = 'services';
+  static String serviceById(String id) => 'services/$id';
+  static const String bookings = 'bookings';
+  static String bookingByReference(String reference) => 'bookings/$reference';
+  static String bookingQr(String reference) => 'bookings/$reference/qr';
+  static String cancelBooking(String reference) =>
+      'bookings/$reference/cancel';
 }

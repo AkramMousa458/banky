@@ -11,6 +11,7 @@ class AppConstants {
 
   // App state keys
   static const String firstLaunchKey = 'first_launch';
+  static const String customerPhoneKey = 'customer_phone';
 
   // Cache keys
   static const String servicesKey = 'cached_services';

@@ -19,7 +19,8 @@ class ServiceGuideScreen extends StatelessWidget {
           : AppColors.lightScaffold,
       appBar: const BookingAppBar(
         showBackButton: true,
-        subtitleKey: 'guide_app_bar_subtitle',
+        isHome: false,
+        titleKey: 'guide_badge',
       ),
       body: const ServiceGuideBody(),
     );

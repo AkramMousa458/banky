@@ -3,13 +3,12 @@ import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
-import 'package:banky/core/widgets/custom_status_badge.dart';
 import 'package:banky/core/widgets/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Personal information form card for full name, Egyptian mobile number, and optional National ID.
+/// Personal information form card for full name, Egyptian mobile number, and required National ID.
 class CustomerPersonalInfoForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController nameController;
@@ -200,20 +199,6 @@ class CustomerPersonalInfoForm extends StatelessWidget {
               borderColor: AppColors.transparent,
               focusedBorderColor: AppColors.skyBlue,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              labelTrailing: CustomStatusBadge(
-                text: 'res_optional_badge',
-                backgroundColor: isDark
-                    ? AppColors.darkInputFill
-                    : AppColors.buttonMuted,
-                textColor: secondaryText,
-                borderRadius: 8.r,
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
-                textStyle: AppStyles.textstyle10.copyWith(
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w600,
-                  color: secondaryText,
-                ),
-              ),
               prefixIcon: Icon(
                 Icons.pin_outlined,
                 size: 19.sp,
@@ -221,7 +206,7 @@ class CustomerPersonalInfoForm extends StatelessWidget {
               ),
               validator: (value) {
                 final trimmed = (value ?? '').trim();
-                if (trimmed.isNotEmpty && trimmed.length != 14) {
+                if (trimmed.length != 14) {
                   return translate('res_national_id_error');
                 }
                 return null;

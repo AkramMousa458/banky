@@ -5,6 +5,7 @@ import 'package:banky/core/utils/theme_utils.dart';
 import 'package:banky/core/widgets/custom_icon_container.dart';
 import 'package:banky/core/widgets/custom_section_card.dart';
 import 'package:banky/core/widgets/custom_status_badge.dart';
+import 'package:banky/features/base/presentation/screens/base_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -44,7 +45,7 @@ class HomeBookingStatusSection extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () {},
+                onTap: () => BaseScreen.changeTab(context, 1),
                 borderRadius: BorderRadius.circular(8.r),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),

@@ -61,7 +61,10 @@ class ServerFailure extends ApiFailure {
   /// Creates a [ServerFailure] from an HTTP response
   factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
     final responseData = response is Map ? response : {};
-    final message = responseData['message']?.toString() ?? '';
+    final message =
+        responseData['error']?.toString() ??
+        responseData['message']?.toString() ??
+        '';
 
     switch (statusCode) {
       case 400:
@@ -83,6 +86,12 @@ class ServerFailure extends ApiFailure {
           statusCode: statusCode,
           data: responseData,
         );
+      case 409:
+        return ServerFailure(
+          message: message.isNotEmpty ? message : ApiErrorMessages.badRequest,
+          statusCode: statusCode,
+          data: responseData,
+        );
       case 422:
         return ServerFailure(
           message: message.isNotEmpty
@@ -99,7 +108,9 @@ class ServerFailure extends ApiFailure {
         );
       default:
         return ServerFailure(
-          message: ApiErrorMessages.unexpectedError,
+          message: message.isNotEmpty
+              ? message
+              : ApiErrorMessages.unexpectedError,
           statusCode: statusCode,
           data: responseData,
         );

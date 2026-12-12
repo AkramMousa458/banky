@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
+import 'package:banky/core/utils/app_styles.dart';
 import 'package:go_router/go_router.dart';
 
 class AppDialogs {
@@ -22,7 +23,7 @@ class AppDialogs {
             },
             child: Text(
               translate('log_out'),
-              style: TextStyle(color: AppColors.error500),
+              style: AppStyles.textstyle14.copyWith(color: AppColors.error500),
             ),
           ),
         ],
@@ -48,7 +49,7 @@ class AppDialogs {
             },
             child: Text(
               translate('delete'),
-              style: TextStyle(color: AppColors.error500),
+              style: AppStyles.textstyle14.copyWith(color: AppColors.error500),
             ),
           ),
         ],

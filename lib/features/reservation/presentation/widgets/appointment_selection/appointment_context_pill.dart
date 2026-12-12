@@ -1,4 +1,3 @@
-import 'package:banky/core/language/app_translations.dart';
 import 'package:banky/core/utils/app_colors.dart';
 import 'package:banky/core/utils/app_styles.dart';
 import 'package:banky/core/utils/theme_utils.dart';
@@ -45,7 +44,7 @@ class AppointmentContextPill extends StatelessWidget {
           SizedBox(width: 10.w),
           Expanded(
             child: Text(
-              '${translate(branch.nameKey)}  •  ${translate(service.titleKey)}',
+              '${branch.displayName}  •  ${service.displayName}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppStyles.textstyle12.copyWith(
