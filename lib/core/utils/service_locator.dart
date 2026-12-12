@@ -6,6 +6,7 @@ import 'package:banky/features/reservation/data/data_sources/reservation_remote_
 import 'package:banky/features/reservation/data/repo/reservation_repository.dart';
 import 'package:banky/features/reservation/presentation/manager/appointment_selection_cubit.dart';
 import 'package:banky/features/reservation/presentation/manager/booking_review_cubit.dart';
+import 'package:banky/features/reservation/presentation/manager/booking_success_cubit.dart';
 import 'package:banky/features/reservation/presentation/manager/branch_selection_cubit.dart';
 import 'package:banky/features/reservation/presentation/manager/service_selection_cubit.dart';
 import 'package:dio/dio.dart';
@@ -86,6 +87,12 @@ Future<void> setupLocator({Logger? logger}) async {
 
   locator.registerFactory<BookingReviewCubit>(
     () => BookingReviewCubit(
+      reservationRepository: locator<ReservationRepository>(),
+    ),
+  );
+
+  locator.registerFactory<BookingSuccessCubit>(
+    () => BookingSuccessCubit(
       reservationRepository: locator<ReservationRepository>(),
     ),
   );

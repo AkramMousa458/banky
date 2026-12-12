@@ -309,5 +309,11 @@
   "loading": "جاري التحميل...",
   "res_load_failed": "تعذر تحميل البيانات. حاول مرة أخرى.",
   "appt_enter_phone_hint": "أدخل رقم الهاتف المستخدم في الحجز",
-  "appt_load_by_phone": "عرض المواعيد"
+  "appt_load_by_phone": "عرض المواعيد",
+  "res_cancel_booking": "إلغاء الحجز",
+  "res_cancel_booking_title": "إلغاء هذا الحجز؟",
+  "res_cancel_booking_message": "هل أنت متأكد من إلغاء هذا الحجز؟ لا يمكن التراجع عن هذا الإجراء.",
+  "res_cancel_booking_confirm": "نعم، إلغاء",
+  "res_cancel_booking_keep": "الإبقاء على الحجز",
+  "res_cancel_booking_success": "تم إلغاء الحجز بنجاح"
 }

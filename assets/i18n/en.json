@@ -309,5 +309,11 @@
   "loading": "Loading...",
   "res_load_failed": "Failed to load data. Please try again.",
   "appt_enter_phone_hint": "Enter the phone number used for booking",
-  "appt_load_by_phone": "Show appointments"
+  "appt_load_by_phone": "Show appointments",
+  "res_cancel_booking": "Cancel Reservation",
+  "res_cancel_booking_title": "Cancel this reservation?",
+  "res_cancel_booking_message": "Are you sure you want to cancel this booking? This action cannot be undone.",
+  "res_cancel_booking_confirm": "Yes, Cancel",
+  "res_cancel_booking_keep": "Keep Reservation",
+  "res_cancel_booking_success": "Reservation cancelled successfully"
 }

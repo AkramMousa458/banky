@@ -13,7 +13,10 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
   AppointmentsCubit({required this.reservationRepository})
     : super(const AppointmentsInitial());
 
-  Future<void> loadAppointments({String? phoneOverride}) async {
+  Future<void> loadAppointments({
+    String? phoneOverride,
+    bool? upcoming,
+  }) async {
     if (!isClosed) emit(const AppointmentsLoading());
     final phone =
         phoneOverride?.trim().isNotEmpty == true
@@ -31,7 +34,10 @@ class AppointmentsCubit extends Cubit<AppointmentsState> {
       return;
     }
     try {
-      final bookings = await reservationRepository.fetchBookings(phone: phone);
+      final bookings = await reservationRepository.fetchBookings(
+        phone: phone,
+        upcoming: upcoming,
+      );
       final appointments = bookings
           .map(_mapBookingToHistory)
           .toList(growable: false);
